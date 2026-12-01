@@ -30,7 +30,7 @@ use core_privacy\local\request\writer;
  * The plugin sends prompts (including image descriptions), images and responses
  * to AWS Bedrock, and text and audio to Amazon Polly, Transcribe and S3, and keeps
  * two small tables of its own:
- *  - aiprovider_awsbr_embed_text: the embedded text and request details of each
+ *  - aiprovider_awsbr_embed_text: a hash of the embedded text and request details of each
  *    embed_text call.
  *  - aiprovider_awsbr_grade_resp: token counts and a hash of the prompt for each
  *    grade_response call (never the prompt text).

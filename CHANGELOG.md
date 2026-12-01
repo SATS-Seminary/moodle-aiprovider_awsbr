@@ -2,6 +2,11 @@
 
 All notable changes to the AWS Bedrock AI provider (`aiprovider_awsbr`).
 
+## 1.7.4 — 2026-12-01
+- Privacy: `embed_text` now records a SHA-256 hash of the embedded text
+  (`sha256:` followed by the hash) instead of its first 4000 characters, as
+  `grade_response` already did. Rows stored earlier are left as they are.
+
 ## 1.7.3 — 2026-11-26
 - New: an "Embedding region" setting on the embed_text action (empty = the
   instance's region). Embedding requests go to that region, for instances in a

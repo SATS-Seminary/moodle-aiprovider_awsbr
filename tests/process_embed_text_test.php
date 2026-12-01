@@ -707,4 +707,20 @@ final class process_embed_text_test extends \advanced_testcase {
         $this->assertGreaterThan(0, $id);
         $this->assertTrue($DB->record_exists('aiprovider_awsbr_embed_text', ['id' => $id]));
     }
+
+    /**
+     * The audit row holds a hash of the text, never the text.
+     */
+    public function test_store_keeps_only_a_hash(): void {
+        global $DB;
+        $this->resetAfterTest();
+
+        $text = 'A comment that names Zacharias Quillfeather';
+        $action = new embed_text(1, 1, $text);
+        $response = new \aiprovider_awsbr\aiactions\responses\response_embed_text(success: true);
+        $id = $action->store($response);
+
+        $stored = $DB->get_field('aiprovider_awsbr_embed_text', 'prompt', ['id' => $id]);
+        $this->assertSame('sha256:' . hash('sha256', $text), $stored);
+    }
 }

@@ -596,7 +596,7 @@ Data stored in Moodle by this plugin:
   Moodle's own AI subsystem, which has its own privacy provider; the generated
   image is a file in the user's draft area. This plugin stores nothing extra.
 - `aiprovider_awsbr_embed_text` (one row per `embed_text` call): the embedded
-  text (first 4000 characters), vector size, token count, model and AWS
+  text hash (SHA-256; never the text itself), vector size, token count, model and AWS
   request ID. The vector itself is not stored.
 - The core text actions are logged by Moodle's own AI subsystem, which has its
   own privacy provider.

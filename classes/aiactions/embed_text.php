@@ -32,8 +32,9 @@ use core_ai\aiactions\responses\response_base;
  *
  * Store behaviour: core's ai_action_register table holds the shared audit record
  * (userid, contextid, model, tokens, timings). The per-call row in
- * aiprovider_awsbr_embed_text holds the embedded text and request metadata. The
- * vector itself is not stored here; the calling plugin persists it.
+ * aiprovider_awsbr_embed_text holds a SHA-256 hash of the embedded text and the
+ * request metadata, never the text. The vector itself is not stored here; the
+ * calling plugin persists it.
  *
  * @package    aiprovider_awsbr
  * @copyright  2026 South African Theological Seminary (ict@sats.ac.za)
@@ -129,8 +130,8 @@ class embed_text extends base {
 
         $data = method_exists($response, 'get_response_data') ? $response->get_response_data() : [];
 
-        // Truncate the embedded text to keep audit rows manageable.
-        $prompt = mb_substr((string) $this->prompttext, 0, 4000);
+        // Only a hash: the text may hold personal data, and nothing reads it back.
+        $prompt = 'sha256:' . hash('sha256', (string) $this->prompttext);
 
         $record = (object) [
             'prompt'       => $prompt,
